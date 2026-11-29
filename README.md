@@ -888,6 +888,33 @@ requests, which saves the handshake on the first request after an idle
 period; it is worth setting only when that latency matters and the database
 can afford the connections.
 
+**Example**
+
+Set `DATABASE_MAX_CONNS` to limit the maximum pool size, or `DATABASE_MIN_CONNS`
+to keep a minimum number of connections open between requests:
+
+```console
+$ export DATABASE_MAX_CONNS=20
+$ sorovault serve
+```
+
+Or override via the connection string:
+
+```text
+postgres://sorovault:password@localhost:5432/sorovault?sslmode=disable&pool_max_conns=20
+```
+
+The environment variable takes precedence over the connection string parameter.
+
+```console
+$ export DATABASE_MIN_CONNS=2
+$ sorovault serve
+```
+
+```text
+postgres://sorovault:password@localhost:5432/sorovault?sslmode=disable&pool_min_conns=2
+```
+
 The `migrate` command does not use this pool: it opens its own connection
 through golang-migrate, and migrations are short-lived either way.
 
